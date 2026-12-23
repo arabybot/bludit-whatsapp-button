@@ -94,10 +94,14 @@ with sync_playwright() as p:
     tab.fill('input[name=password]', PASSWORD)
     tab.press('input[name=password]', 'Enter')
     tab.wait_for_timeout(2500)
+    # Bludit 3 has a script error of its own; only what this plugin adds counts.
+    tab.goto(base + '/admin/settings')
+    tab.wait_for_timeout(1000)
+    theirs = set(errors)
     tab.goto(f'{base}/admin/configure-plugin/{PLUGIN}')
     tab.wait_for_timeout(1500)
     tab.screenshot(path=f'{out}/settings.png', full_page=True)
-    ok('no script error', errors == [], errors)
+    ok('no script error of its own', set(errors) <= theirs, errors)
 
 admin.turn(False, PLUGIN)
 ok('turned off, it is gone', button() is None)
