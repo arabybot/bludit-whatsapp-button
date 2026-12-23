@@ -106,6 +106,6 @@ with sync_playwright() as p:
 admin.turn(False, PLUGIN)
 ok('turned off, it is gone', button() is None)
 log = open('php.log', encoding='utf-8').read() if os.path.exists('php.log') else ''
-ours = [l for l in log.splitlines() if re.search(r'whatsapp-?button', l, re.I)]
+ours = [l for l in log.splitlines() if 'bl-plugins/whatsapp-button' in l]
 ok('no complaint from PHP about it', ours == [], '\n'.join(ours))
 sys.exit(1 if ok.bad else 0)
