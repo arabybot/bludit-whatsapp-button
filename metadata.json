@@ -1,0 +1,10 @@
+{
+	"author": "ArabyBot",
+	"email": "support@arabybot.com",
+	"website": "https://arabybot.com/services/whatsapp-chat-widget?lang=en",
+	"version": "1.0.0",
+	"releaseDate": "2026-12-23",
+	"license": "MIT",
+	"compatible": "3.16,3.17,3.18,3.19,3.20,3.21,3.22,4.0",
+	"notes": ""
+}
