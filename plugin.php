@@ -128,13 +128,13 @@ class pluginWhatsappButton extends Plugin
 		$html .= $this->field('message', '<textarea class="form-control" id="jsmessage" name="message" rows="2" dir="auto" placeholder="' . self::escape($this->text('default-message')) . '">' . $this->getValue('message') . '</textarea>');
 		$html .= $this->field('label', $this->input('label', 'text', $this->text('default-label'), 'dir="auto"'));
 		$html .= $this->field('side', $this->select('side', array('right', 'left')));
-		$html .= $this->field('color', '<input class="form-control form-control-color" style="width:5rem;height:2.6rem" id="jscolor" name="color" type="color" value="' . self::escape($this->getValue('color')) . '">');
+		$html .= $this->field('color', '<input class="form-control form-control-color" style="width:5rem;height:2.6rem;padding:4px" id="jscolor" name="color" type="color" value="' . self::escape($this->getValue('color')) . '">');
 
 		$html .= '<h6 class="mt-4 mb-1">' . self::escape($this->text('hours')) . '</h6><p class="text-muted mb-2"><small>'
 			. self::escape(sprintf($this->text('hours-help'), date('H:i'), $site->timezone())) . '</small></p><div class="mb-2">';
 		foreach (self::DAYS as $day) {
 			// A box that is not ticked sends nothing, so the hidden field says it for it.
-			$html .= '<label class="mr-3 me-3"><input type="hidden" name="' . $day . '" value="false"><input type="checkbox" name="' . $day . '" value="true"' . ($this->getValue($day) ? ' checked' : '') . '> ' . self::escape($this->text($day)) . '</label>';
+			$html .= '<label style="display:inline-block;margin:0 0 .5rem;margin-inline-end:1.25rem;font-weight:400"><input type="hidden" name="' . $day . '" value="false"><input type="checkbox" name="' . $day . '" value="true"' . ($this->getValue($day) ? ' checked' : '') . '> ' . self::escape($this->text($day)) . '</label>';
 		}
 		$html .= '</div><div class="row"><div class="col">' . $this->field('opens', $this->input('opens', 'time')) . '</div><div class="col">' . $this->field('closes', $this->input('closes', 'time')) . '</div></div>';
 		$html .= $this->field('outside', $this->select('outside', array('note', 'show', 'hide')));
